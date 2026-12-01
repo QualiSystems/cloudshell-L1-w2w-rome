@@ -6,9 +6,9 @@
 [![Build status](https://github.com/QualiSystems/cloudshell-L1-w2w-rome/workflows/CI/badge.svg?branch=master)](https://github.com/QualiSystems/cloudshell-L1-w2w-rome/actions?query=branch%3Amaster)
 [![codecov](https://codecov.io/gh/QualiSystems/cloudshell-L1-w2w-rome/branch/dev/graph/badge.svg)](https://codecov.io/gh/QualiSystems/cloudshell-L1-w2w-rome)
 
-Release date: 10/03/2020
+Release date: 12/01/2026
 
-Shell version: 4.2.0
+Shell version: 5.0.0
 
 Document version: 1.4
 
@@ -46,7 +46,7 @@ The Rome shell is based on the [**Layer 1 Switch Shell Standard**](https://githu
 
 Release: **Rome L1 Shell**
 
-▪ CloudShell version: 8.0 and above
+▪ CloudShell version: 2026.1 and above. The driver runs on the server's bundled Python 3 (3.9 on 2026.1, 3.13 on 2026.2 and above); the offline packages cover both. For CloudShell versions with Python 2.7 only, use shell version 4.4.0
 
 ### Data Model
 

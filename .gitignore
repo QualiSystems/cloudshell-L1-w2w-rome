@@ -97,3 +97,5 @@ ENV/
 packages/
 
 _test.py
+.venv*/
+*.stackdump
