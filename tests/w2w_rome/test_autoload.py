@@ -75,22 +75,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix B", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade B", blade.name)
         self.assertEqual(address + "/B", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port B{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/B/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -147,22 +147,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix A", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade A", blade.name)
         self.assertEqual(address + "/A", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port A{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/A/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -215,22 +215,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix A", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade A", blade.name)
         self.assertEqual(address + "/A", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port A{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/A/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -283,22 +283,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(64, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -348,22 +348,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(64, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -433,22 +433,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -519,22 +519,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -596,15 +596,15 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual("Blade X", blade_x.name)
         self.assertEqual(address + "/X", blade_x.address)
         self.assertEqual(128, len(blade_x.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade_x.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port X{}".format, expected_ports_str_range),
             (port.name for port in blade_x.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/X/{}").format, expected_ports_str_range),
             (port.address for port in blade_x.child_resources.values()),
         )
@@ -617,15 +617,15 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual("Blade Y", blade_y.name)
         self.assertEqual(address + "/Y", blade_y.address)
         self.assertEqual(128, len(blade_y.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade_y.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Y{}".format, expected_ports_str_range),
             (port.name for port in blade_y.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Y/{}").format, expected_ports_str_range),
             (port.address for port in blade_y.child_resources.values()),
         )
@@ -698,15 +698,15 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual("Blade X", blade_x.name)
         self.assertEqual(address + "/X", blade_x.address)
         self.assertEqual(128, len(blade_x.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade_x.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port X{}".format, expected_ports_str_range),
             (port.name for port in blade_x.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/X/{}").format, expected_ports_str_range),
             (port.address for port in blade_x.child_resources.values()),
         )
@@ -719,15 +719,15 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual("Blade Y", blade_y.name)
         self.assertEqual(address + "/Y", blade_y.address)
         self.assertEqual(128, len(blade_y.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade_y.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Y{}".format, expected_ports_str_range),
             (port.name for port in blade_y.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Y/{}").format, expected_ports_str_range),
             (port.address for port in blade_y.child_resources.values()),
         )
@@ -792,22 +792,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix A", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade A", blade.name)
         self.assertEqual(address + "/A", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port A{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/A/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -867,22 +867,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(32, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -938,22 +938,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix B", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade B", blade.name)
         self.assertEqual(address + "/B", blade.address)
         self.assertEqual(128, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port B{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/B/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )
@@ -1015,22 +1015,22 @@ class RomeTestAutoload(BaseRomeTestCase):
         self.assertEqual(address, chassis.address)
         self.assertEqual(1, len(chassis.child_resources))
 
-        blade = chassis.child_resources.values()[0]
+        blade = list(chassis.child_resources.values())[0]
         self.assertIsInstance(blade, Blade)
         self.assertEqual("Rome Matrix Q", blade.model_name)
         self.assertEqual("NA", blade.serial_number)
         self.assertEqual("Blade Q", blade.name)
         self.assertEqual(address + "/Q", blade.address)
         self.assertEqual(32, len(blade.child_resources))
-        self.assertItemsEqual(
+        self.assertCountEqual(
             expected_ports_str_range,
             blade.child_resources.keys(),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map("Port Q{}".format, expected_ports_str_range),
             (port.name for port in blade.child_resources.values()),
         )
-        self.assertItemsEqual(
+        self.assertCountEqual(
             map((address + "/Q/{}").format, expected_ports_str_range),
             (port.address for port in blade.child_resources.values()),
         )

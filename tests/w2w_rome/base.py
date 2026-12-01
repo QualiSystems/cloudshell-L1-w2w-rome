@@ -6495,7 +6495,7 @@ class BaseRomeTestCase(TestCase):
         self.receive_all_func_map = {}
 
         with self.patch_sessions():
-            self.driver_commands = DriverCommands(self.logger, self.runtime_config)
+            self.driver_commands = DriverCommands(self.runtime_config)
 
         self.cli_handler = self.driver_commands._cli_handler
 

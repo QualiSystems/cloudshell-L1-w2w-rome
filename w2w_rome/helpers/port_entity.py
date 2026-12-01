@@ -123,6 +123,9 @@ class SubPort:
             )
         return False
 
+    # py3 drops __hash__ when __eq__ is defined; 4.x (py2) hashed by identity
+    __hash__ = object.__hash__
+
     def __lt__(self, other) -> bool:
         if isinstance(other, type(self)):
             if self.direction == other.direction:
@@ -260,6 +263,9 @@ class LogicalPort:
         if isinstance(other, type(self)):
             return self.name == other.name
         return False
+
+    # py3 drops __hash__ when __eq__ is defined; 4.x (py2) hashed by identity
+    __hash__ = object.__hash__
 
     def __iter__(self):
         return iter(self.rome_ports)

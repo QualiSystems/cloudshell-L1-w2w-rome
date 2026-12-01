@@ -116,7 +116,7 @@ class MappingActions:
             }
 
         if not self._is_run_in_parallel:
-            params = param_map.values()[0]
+            params = list(param_map.values())[0]
             args, kwargs = params
             self._connect_and_wait(*args, **kwargs)
         else:
